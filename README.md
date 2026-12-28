@@ -44,6 +44,7 @@ styles:
 - `podium/` — full-screen talk decks (one profile per deck)
 - `controlroom/` — dashboard pages
 - `plexus/` — dark sidebar docs/product site (`landing.css`, `guide.css`, `docs.css`)
+- `daylight/` — warm light landing page (`landing.css`)
 
 ## License
 
