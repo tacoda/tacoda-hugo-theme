@@ -45,6 +45,7 @@ styles:
 - `controlroom/` — dashboard pages
 - `plexus/` — dark sidebar docs/product site (`landing.css`, `guide.css`, `docs.css`)
 - `daylight/` — warm light landing page (`landing.css`)
+- `seafoam/` — dark mono CLI page (`landing.css`)
 
 ## License
 
