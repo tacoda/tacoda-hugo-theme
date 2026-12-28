@@ -43,6 +43,7 @@ styles:
   link/parts/tools extension files
 - `podium/` — full-screen talk decks (one profile per deck)
 - `controlroom/` — dashboard pages
+- `plexus/` — dark sidebar docs/product site (`landing.css`, `guide.css`, `docs.css`)
 
 ## License
 
