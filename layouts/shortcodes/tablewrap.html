@@ -1,4 +1,4 @@
-{{- $inner := printf "%s" .Inner -}}
+{{- $inner := printf "%s" (.Page.RenderString (dict "display" "block") .Inner) -}}
 {{- $caption := .Get "caption" -}}
 {{- $tag := .Get "tag" -}}
 {{- $tagtext := .Get "tagtext" -}}

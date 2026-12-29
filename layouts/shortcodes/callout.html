@@ -1,3 +1,4 @@
+{{- $inner := .Page.RenderString (dict "display" "block") .Inner -}}
 <div class="callout">
 {{- with .Get "label" }}<span class="label">{{ partial "inline-md.html" . }}</span>{{ end -}}
-{{ .Inner | safeHTML }}</div>
+{{ $inner | safeHTML }}</div>
