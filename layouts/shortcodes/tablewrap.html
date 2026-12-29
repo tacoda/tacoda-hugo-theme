@@ -15,6 +15,7 @@
 {{- $inner = replace $inner "<table>" (printf "%s%s" $open $capHtml) 1 -}}
 {{- $inner = replaceRE "<t[dh]>\\s*⟦del⟧\\s*</t[dh]>" "" $inner -}}
 {{- $inner = replaceRE "(?s)<tr>\\s*<td>\\s*⟦row ([^⟧]*)⟧" "<tr $1><td>" $inner -}}
+{{- $inner = replaceRE "(?s)<td>\\s*⟦th⟧(.*?)</td>" "<th>$1</th>" $inner -}}
 {{- $inner = replaceRE "<(t[dh])>\\s*⟦([^⟧]*)⟧" "<${1} ${2}>" $inner -}}
 {{- with .Get "last_row_class" -}}
   {{- $inner = replaceRE "(?s)^(.*)<tr>" (printf "%s<tr class=\"%s\">" "$1" .) $inner -}}
