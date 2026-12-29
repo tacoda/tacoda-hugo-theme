@@ -1,5 +1,31 @@
-{{- if and (eq .Page.Layout "letterpress") (eq .Level 3) -}}
+{{- if eq .Page.Layout "letterpress" -}}
+  {{- if eq .Level 2 -}}
+    {{- $firstId := "" -}}
+    {{- with .Page.Params.sections -}}{{- $firstId = (index . 0).id -}}{{- end -}}
+    {{- $sec := dict -}}
+    {{- range .Page.Params.sections -}}{{- if eq .id $.Anchor -}}{{- $sec = . -}}{{- end -}}{{- end -}}
+    {{- if ne .Anchor $firstId }}</div></section>{{ end -}}
+<section class="rung" id="{{ .Anchor }}">
+  <div class="rung-head">
+    <div class="rung-index">
+      <span class="num">{{ $sec.num }}</span>
+      <div class="meter" role="img" aria-label="{{ $sec.aria_label | default $sec.meter_label }}">{{ $m := int $sec.meter }}{{ range $i := (seq 4) }}<i{{ if le $i $m }} class="on"{{ end }}></i>{{ end }}</div>
+      <span class="meter-label">{{ $sec.meter_label }}</span>
+    </div>
+    <div>
+      <h2>{{ .Text | safeHTML }}</h2>
+      <p class="thesis">{{ partial "inline-md.html" $sec.thesis }}</p>
+      {{- with $sec.chips }}
+      <div class="chips">{{- range . }}<span class="chip kind-{{ .kind }}"><b>{{ .label }}</b> {{ partial "inline-md.html" .text }}</span>{{ end }}</div>
+      {{- end }}
+    </div>
+  </div>
+  <div class="rung-body">
+  {{- else if eq .Level 3 -}}
 <h3 class="sub">{{ .Text | safeHTML }}</h3>
+  {{- else -}}
+<h{{ .Level }} id="{{ .Anchor }}">{{ .Text | safeHTML }}</h{{ .Level }}>
+  {{- end -}}
 {{- else -}}
 <h{{ .Level }} id="{{ .Anchor }}">{{ .Text | safeHTML }}</h{{ .Level }}>
 {{- end -}}

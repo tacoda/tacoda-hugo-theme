@@ -38,6 +38,7 @@
     </nav>
   </details>
 {{ .Content }}
+  {{- if .Params.sections }}</div></section>{{ end }}
   <footer>
     {{ range .Params.footer }}<div>{{ partial "inline-md.html" . }}</div>
     {{ end }}
