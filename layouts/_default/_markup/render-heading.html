@@ -4,7 +4,7 @@
     {{- with .Page.Params.sections -}}{{- $firstId = (index . 0).id -}}{{- end -}}
     {{- $sec := dict -}}
     {{- range .Page.Params.sections -}}{{- if eq .id $.Anchor -}}{{- $sec = . -}}{{- end -}}{{- end -}}
-    {{- if and (ne .Anchor $firstId) (not $sec.part_before) }}</div></section>{{ end -}}
+    {{- if and (ne .Anchor $firstId) (or (not $sec.part_before) (not $.Page.Params.part_rules)) }}</div></section>{{ end -}}
 {{- if $.Page.Params.simple_headers -}}
 <section class="rung" id="{{ .Anchor }}" aria-labelledby="{{ $sec.heading_id }}">
   <div class="rung-head">
