@@ -41,7 +41,7 @@
     </nav>
   </details>{{- if .Params.theme_toggle }}<button type="button" class="themetoggle" id="theme" aria-pressed="false">Dark</button></div>{{ end }}
 {{- if .Params.main_wrapper }}<main id="main">{{ end }}{{ .Content }}
-  {{- if .Params.sections }}</div></section>{{ end }}{{- if .Params.main_wrapper }}</main>{{ end }}
+  {{- if .Store.Get "rung_open" }}</div></section>{{ .Store.Set "rung_open" false }}{{ end }}{{- if .Params.main_wrapper }}</main>{{ end }}
   <footer>
     {{ range .Params.footer }}<div>{{ partial "inline-md.html" . }}</div>
     {{ end }}

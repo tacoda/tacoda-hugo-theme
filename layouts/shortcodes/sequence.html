@@ -6,7 +6,7 @@
     {{- $signal := trim (index $parts 0) " " -}}
     {{- $when := trim (index $parts 1) " " -}}
     {{- $what := trim (index $parts 2) " " -}}
-    {{- if $signal -}}<li data-signal="{{ $signal }}">{{ else }}<li>{{ end }}<span class="when">{{ $pg.RenderString (dict "display" "inline") $when }}</span> <span class="what">{{ $pg.RenderString (dict "display" "inline") $what }}</span></li>
+    {{- if $signal -}}<li data-signal="{{ $signal }}">{{ else }}<li>{{ end }}<span class="when">{{ partial "inline-md.html" $when }}</span> <span class="what">{{ partial "inline-md.html" $what }}</span></li>
   {{- end -}}
 {{- end -}}
 </ol>

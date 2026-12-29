@@ -2,4 +2,5 @@
 {{- $s = replaceRE `(?s)^\s*<p>` "" $s -}}
 {{- $s = replaceRE `(?s)</p>\s*$` "" $s -}}
 {{- $s = replace $s "⟦q⟧" "\"" -}}
+{{- $s = replace $s "⟦pipe⟧" "|" -}}
 {{- $s | safeHTML -}}

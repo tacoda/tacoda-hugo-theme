@@ -1,3 +1,4 @@
+{{- if .Page.Store.Get "rung_open" }}</div></section>{{ .Page.Store.Set "rung_open" false }}{{ end -}}
 <div class="part-rule">
   <span class="kicker">{{ .Get "kicker" }}</span>
   <h2>{{ partial "inline-md.html" (.Get "title") }}</h2>
