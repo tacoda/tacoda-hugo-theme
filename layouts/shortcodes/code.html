@@ -1,4 +1,4 @@
-{{- $inner := printf "%s" (.Inner | markdownify) -}}
+{{- $inner := printf "%s" (.Page.RenderString (dict "display" "block") .Inner) -}}
 {{- $inner = replace $inner "⟦dim⟧" "<span class=\"c-dim\">" -}}
 {{- $inner = replace $inner "⟦warn⟧" "<span class=\"c-warn\">" -}}
 {{- $inner = replace $inner "⟦block⟧" "<span class=\"c-block\">" -}}
