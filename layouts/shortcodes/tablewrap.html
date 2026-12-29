@@ -5,7 +5,8 @@
 {{- $cls := .Get "class" -}}
 {{- $capHtml := "" -}}
 {{- if $caption -}}
-  {{- $capHtml = printf "<caption>%s" (partial "inline-md.html" $caption) -}}
+  {{- if .Get "capspan" -}}{{- $capHtml = printf "<caption><span>%s</span>" (partial "inline-md.html" $caption) -}}
+  {{- else -}}{{- $capHtml = printf "<caption>%s" (partial "inline-md.html" $caption) -}}{{- end -}}
   {{- if and $tag $tagtext -}}{{- $capHtml = printf "%s<span class=\"tag %s\">%s</span>" $capHtml $tag $tagtext -}}{{- end -}}
   {{- $capHtml = printf "%s</caption>" $capHtml -}}
 {{- end -}}
