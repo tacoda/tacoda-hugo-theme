@@ -1,12 +1,12 @@
 <ol class="sequence">
-{{- range (split (trim .Inner "\n") "\n") -}}
+{{- $pg := .Page -}}{{- range (split (trim .Inner "\n") "\n") -}}
   {{- $line := trim . " \t\r" -}}
   {{- if $line -}}
     {{- $parts := split $line "|" -}}
     {{- $signal := trim (index $parts 0) " " -}}
     {{- $when := trim (index $parts 1) " " -}}
     {{- $what := trim (index $parts 2) " " -}}
-    {{- if $signal -}}<li data-signal="{{ $signal }}">{{ else }}<li>{{ end }}<span class="when">{{ .Page.RenderString (dict "display" "inline") $when }}</span> <span class="what">{{ .Page.RenderString (dict "display" "inline") $what }}</span></li>
+    {{- if $signal -}}<li data-signal="{{ $signal }}">{{ else }}<li>{{ end }}<span class="when">{{ $pg.RenderString (dict "display" "inline") $when }}</span> <span class="what">{{ $pg.RenderString (dict "display" "inline") $what }}</span></li>
   {{- end -}}
 {{- end -}}
 </ol>
