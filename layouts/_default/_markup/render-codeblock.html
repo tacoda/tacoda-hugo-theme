@@ -1,0 +1,17 @@
+{{- if eq .Type "code" -}}
+{{- $escaped := .Inner | htmlEscape -}}
+{{- $inner := replace $escaped "⟦dim⟧" "<span class=\"c-dim\">" -}}
+{{- $inner = replace $inner "⟦warn⟧" "<span class=\"c-warn\">" -}}
+{{- $inner = replace $inner "⟦block⟧" "<span class=\"c-block\">" -}}
+{{- $inner = replace $inner "⟦pass⟧" "<span class=\"c-pass\">" -}}
+{{- $inner = replace $inner "⟦/dim⟧" "</span>" -}}
+{{- $inner = replace $inner "⟦/warn⟧" "</span>" -}}
+{{- $inner = replace $inner "⟦/block⟧" "</span>" -}}
+{{- $inner = replace $inner "⟦/pass⟧" "</span>" -}}
+<figure class="code">
+  <figcaption>{{ with .Attributes.caption }}<span>{{ partial "inline-md.html" . }}</span>{{ end }}{{ with .Attributes.tagtext }}<span class="tag {{ $.Attributes.tag }}">{{ . }}</span>{{ end }}</figcaption>
+<pre><code>{{ $inner | safeHTML }}</code></pre>
+</figure>
+{{- else -}}
+<pre><code{{ with .Type }} class="language-{{ . }}"{{ end }}>{{ .Inner }}</code></pre>
+{{- end -}}
