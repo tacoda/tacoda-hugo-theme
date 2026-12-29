@@ -9,12 +9,12 @@
 {{- $inner = replace $inner "⟦/block⟧" "</span>" -}}
 {{- $inner = replace $inner "⟦/pass⟧" "</span>" -}}
 <figure class="code">
-  <figcaption>{{ with .Attributes.caption }}<span>{{ partial "inline-md.html" . }}</span>{{ end }}{{ with .Attributes.tagtext }}<span class="tag {{ $.Attributes.tag }}">{{ . }}</span>{{ end }}</figcaption>
+  <figcaption>{{ with .Attributes.caption }}<span>{{ partial "inline-md.html" . }}</span>{{ end }}{{ with .Attributes.tagtext }}<span class="tag {{ $.Attributes.tag }}">{{ partial "inline-md.html" . }}</span>{{ end }}</figcaption>
 <pre><code>{{ $inner | safeHTML }}</code></pre>
 </figure>
 {{- else if eq .Type "mermaid" -}}
 <figure class="code diagram">
-  <figcaption>{{ with .Attributes.caption }}<span>{{ partial "inline-md.html" . }}</span>{{ end }}{{ with .Attributes.tagtext }}<span class="tag {{ $.Attributes.tag }}">{{ . }}</span>{{ end }}</figcaption>
+  <figcaption>{{ with .Attributes.caption }}<span>{{ partial "inline-md.html" . }}</span>{{ end }}{{ with .Attributes.tagtext }}<span class="tag {{ $.Attributes.tag }}">{{ partial "inline-md.html" . }}</span>{{ end }}</figcaption>
 <pre class="mermaid">
 {{ .Inner | htmlEscape | safeHTML }}
 </pre>
