@@ -1,0 +1,1 @@
+{{- $pg := .Page -}}<ol class="{{ .Get 0 }}">{{ range (split (trim .Inner "\n") "\n") }}{{ $l := trim . " \t\r" }}{{ if $l }}<li>{{ $pg.RenderString (dict "display" "inline") $l }}</li>{{ end }}{{ end }}</ol>

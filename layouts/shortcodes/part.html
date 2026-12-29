@@ -1,0 +1,4 @@
+<div class="part-rule">
+  <span class="kicker">{{ .Get "kicker" }}</span>
+  <h2>{{ partial "inline-md.html" (.Get "title") }}</h2>
+{{ .Page.RenderString (dict "display" "block") .Inner }}</div>

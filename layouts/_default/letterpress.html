@@ -27,22 +27,26 @@
       {{ end }}
     </dl>
   </header>
-  <details class="toc">
+  {{- if .Params.theme_toggle }}<div class="tocbar">{{ end }}<details class="toc">
     <summary>Contents <span class="toc-meta">{{ len .Params.sections }} sections</span></summary>
     <nav aria-label="{{ .Params.toc_label | default "Sections" }}">
       <ol>
-        {{ range .Params.sections }}
+        {{- range .Params.sections }}
+        {{- with .part_before }}
+        <li class="part">{{ . }}</li>
+        {{- end }}
         <li><a href="#{{ .id }}"><span class="n">{{ .num }}</span> {{ .title }}</a></li>
-        {{ end }}
+        {{- end }}
       </ol>
     </nav>
-  </details>
-{{ .Content }}
-  {{- if .Params.sections }}</div></section>{{ end }}
+  </details>{{- if .Params.theme_toggle }}<button type="button" class="themetoggle" id="theme" aria-pressed="false">Dark</button></div>{{ end }}
+{{- if .Params.main_wrapper }}<main id="main">{{ end }}{{ .Content }}
+  {{- if .Params.sections }}</div></section>{{ end }}{{- if .Params.main_wrapper }}</main>{{ end }}
   <footer>
     {{ range .Params.footer }}<div>{{ partial "inline-md.html" . }}</div>
     {{ end }}
   </footer>
   {{- if .Params.mermaid }}{{ partial "mermaid-script.html" . }}{{ end }}
+  {{- if .Params.theme_toggle }}{{ partial "theme-toggle-script.html" . }}{{ end }}
 </div>
 {{ end }}
