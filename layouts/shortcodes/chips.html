@@ -1,0 +1,1 @@
+<div class="chips">{{- range (split (trim .Inner "\n") "\n") -}}{{- $line := trim . " \t\r" -}}{{- if $line -}}{{- $p := split $line "|" -}}{{- $kind := trim (index $p 0) " " -}}{{- $label := trim (index $p 1) " " -}}{{- $text := trim (index $p 2) " " -}}<span class="chip kind-{{ $kind }}"><b>{{ $label }}</b> {{ partial "inline-md.html" $text }}</span>{{- end -}}{{- end -}}</div>

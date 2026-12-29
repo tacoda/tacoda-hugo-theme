@@ -12,6 +12,13 @@
   <figcaption>{{ with .Attributes.caption }}<span>{{ partial "inline-md.html" . }}</span>{{ end }}{{ with .Attributes.tagtext }}<span class="tag {{ $.Attributes.tag }}">{{ . }}</span>{{ end }}</figcaption>
 <pre><code>{{ $inner | safeHTML }}</code></pre>
 </figure>
+{{- else if eq .Type "mermaid" -}}
+<figure class="code diagram">
+  <figcaption>{{ with .Attributes.caption }}<span>{{ partial "inline-md.html" . }}</span>{{ end }}{{ with .Attributes.tagtext }}<span class="tag {{ $.Attributes.tag }}">{{ . }}</span>{{ end }}</figcaption>
+<pre class="mermaid">
+{{ .Inner | htmlEscape }}
+</pre>
+</figure>
 {{- else -}}
 <pre><code{{ with .Type }} class="language-{{ . }}"{{ end }}>{{ .Inner }}</code></pre>
 {{- end -}}

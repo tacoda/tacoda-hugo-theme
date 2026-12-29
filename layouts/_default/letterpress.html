@@ -43,5 +43,6 @@
     {{ range .Params.footer }}<div>{{ partial "inline-md.html" . }}</div>
     {{ end }}
   </footer>
+  {{- if .Params.mermaid }}{{ partial "mermaid-script.html" . }}{{ end }}
 </div>
 {{ end }}
