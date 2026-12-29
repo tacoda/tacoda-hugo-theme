@@ -43,6 +43,12 @@
 <meta name="twitter:image" content="{{ . }}">
 {{- end }}
 {{- end }}
+{{- with .Params.head_script }}
+<script>{{ . | safeJS }}</script>
+{{- end }}
+{{- range .Params.theme_colors }}
+<meta name="theme-color" content="{{ .content }}"{{ with .media }} media="{{ . }}"{{ end }}>
+{{- end }}
 {{- if eq .Params.fonts "mono" }}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
