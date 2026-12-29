@@ -1,0 +1,11 @@
+<div class="matrix">
+{{- range (split (trim .Inner "\n") "\n") -}}
+{{- $l := trim . " \t\r" -}}{{- if $l -}}
+{{- $p := split $l "|" -}}
+{{- $kind := trim (index $p 0) " " -}}
+{{- if eq $kind "head" -}}<div class="hd">{{ partial "inline-md.html" (trim (index $p 1) " ") }}</div>
+{{- else if eq $kind "row" -}}<div class="rowhd">{{ partial "inline-md.html" (trim (index $p 1) " ") }}</div>
+{{- else if eq $kind "cell" -}}<div class="cell {{ trim (index $p 1) " " }}"><span class="pos">{{ partial "inline-md.html" (trim (index $p 2) " ") }}</span><span class="m">{{ partial "inline-md.html" (trim (index $p 3) " ") }}</span><span class="n">{{ partial "inline-md.html" (trim (index $p 4) " ") }}</span></div>
+{{- end -}}
+{{- end -}}{{- end -}}
+</div>
