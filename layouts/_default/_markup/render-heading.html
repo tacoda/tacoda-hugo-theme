@@ -13,6 +13,9 @@
     </div>
     <h2 id="{{ $sec.heading_id }}">{{ .Text | safeHTML }}</h2>
     <p class="thesis">{{ partial "inline-md.html" $sec.thesis }}</p>
+    {{- with $sec.chips }}
+    <div class="chips">{{- range . }}<span class="chip kind-{{ .kind }}"><b>{{ .label }}</b> {{ partial "inline-md.html" .text }}</span>{{ end }}</div>
+    {{- end }}
   </div>
   <div class="rung-body">
 {{- else -}}
