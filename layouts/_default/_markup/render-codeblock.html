@@ -16,7 +16,7 @@
 <figure class="code diagram">
   <figcaption>{{ with .Attributes.caption }}<span>{{ partial "inline-md.html" . }}</span>{{ end }}{{ with .Attributes.tagtext }}<span class="tag {{ $.Attributes.tag }}">{{ . }}</span>{{ end }}</figcaption>
 <pre class="mermaid">
-{{ .Inner | htmlEscape }}
+{{ .Inner | htmlEscape | safeHTML }}
 </pre>
 </figure>
 {{- else -}}
