@@ -1,8 +1,10 @@
 {{- if eq .Page.Layout "letterpress" -}}
   {{- if eq .Level 2 -}}
-    {{- if .Page.Store.Get "rung_open" }}</div></section>{{ end -}}
+    {{- $firstId := "" -}}
+    {{- with .Page.Params.sections -}}{{- $firstId = (index . 0).id -}}{{- end -}}
     {{- $sec := dict -}}
     {{- range .Page.Params.sections -}}{{- if eq .id $.Anchor -}}{{- $sec = . -}}{{- end -}}{{- end -}}
+    {{- if and (ne .Anchor $firstId) (not $sec.part_before) }}</div></section>{{ end -}}
 <section class="rung" id="{{ .Anchor }}">
   <div class="rung-head">
     <div class="rung-index">
@@ -19,7 +21,6 @@
     </div>
   </div>
   <div class="rung-body">
-    {{- .Page.Store.Set "rung_open" true -}}
   {{- else if eq .Level 3 -}}
 <h3 class="sub">{{ .Text | safeHTML }}</h3>
   {{- else -}}
