@@ -1,0 +1,12 @@
+<article class="tool" id="{{ .Get "id" }}">
+<h3 data-n="{{ .Get "n" }}">{{ partial "inline-md.html" (.Get "title") }}{{ with .Get "narrows" }}{{ $np := split . "|" }} <span class="narrows {{ trim (index $np 0) " " }}">{{ trim (index $np 1) " " }}</span>{{ end }}</h3>
+<dl>
+{{- range (split (trim .Inner "\n") "\n") -}}
+{{- $l := trim . " \t\r" -}}{{- if $l -}}
+{{- $p := split $l "|" -}}
+<div><dt class="{{ trim (index $p 0) " " }}">{{ trim (index $p 1) " " }}</dt><dd>{{ partial "inline-md.html" (trim (index $p 2) " ") }}</dd></div>
+{{- end -}}
+{{- end -}}
+</dl>
+<p class="more">{{ partial "inline-md.html" (.Get "more") }}</p>
+</article>
