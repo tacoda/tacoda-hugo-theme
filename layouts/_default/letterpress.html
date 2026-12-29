@@ -1,0 +1,46 @@
+{{ define "main" }}
+<div class="shell">
+  <header class="masthead">
+    <div class="eyebrow">
+      <a class="backlink" href="{{ .Params.backlink_href | default "/resources" }}">{{ .Params.backlink_text | default "← Resources" }}</a>
+      {{ range .Params.eyebrow }}<span class="sep">/</span>
+      <span>{{ partial "inline-md.html" . }}</span>{{ end }}
+    </div>
+    <h1>{{ partial "inline-md.html" .Params.headline }}</h1>
+    <p class="standfirst">{{ partial "inline-md.html" .Params.standfirst }}</p>
+    <p class="byline">
+      <span class="by">Words by</span>
+      <span class="name">Ian Johnson</span>{{ if .Params.byline_comma }},{{ end }}
+      <span class="role">{{ partial "inline-md.html" (.Params.byline_role | default "author of *Harness Engineering* · tacoda.dev") }}</span>
+    </p>
+    <div class="provenance">{{ range $i, $line := .Params.provenance }}{{ if $i }}<br>
+      {{ end }}{{ partial "inline-md.html" $line }}{{ end }}</div>
+    <dl class="signals">
+      {{ range .Params.signals }}
+      <div class="signal">
+        <span class="swatch {{ .swatch }}"></span>
+        <div>
+          <dt>{{ partial "inline-md.html" .term }}</dt>
+          <dd>{{ partial "inline-md.html" .desc }}</dd>
+        </div>
+      </div>
+      {{ end }}
+    </dl>
+  </header>
+  <details class="toc">
+    <summary>Contents <span class="toc-meta">{{ len .Params.sections }} sections</span></summary>
+    <nav aria-label="{{ .Params.toc_label | default "Sections" }}">
+      <ol>
+        {{ range .Params.sections }}
+        <li><a href="#{{ .id }}"><span class="n">{{ .num }}</span> {{ .title }}</a></li>
+        {{ end }}
+      </ol>
+    </nav>
+  </details>
+{{ .Content }}
+  <footer>
+    {{ range .Params.footer }}<div>{{ partial "inline-md.html" . }}</div>
+    {{ end }}
+  </footer>
+</div>
+{{ end }}

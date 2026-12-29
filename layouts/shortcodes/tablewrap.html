@@ -1,0 +1,18 @@
+{{- $inner := printf "%s" .Inner -}}
+{{- $caption := .Get "caption" -}}
+{{- $tag := .Get "tag" -}}
+{{- $tagtext := .Get "tagtext" -}}
+{{- $cls := .Get "class" -}}
+{{- $capHtml := "" -}}
+{{- if $caption -}}
+  {{- $capHtml = printf "<caption>%s" (partial "inline-md.html" $caption) -}}
+  {{- if and $tag $tagtext -}}{{- $capHtml = printf "%s<span class=\"tag %s\">%s</span>" $capHtml $tag $tagtext -}}{{- end -}}
+  {{- $capHtml = printf "%s</caption>" $capHtml -}}
+{{- end -}}
+{{- $open := "<table>" -}}
+{{- if $cls -}}{{- $open = printf "<table class=\"%s\">" $cls -}}{{- end -}}
+{{- $inner = replace $inner "<table>" (printf "%s%s" $open $capHtml) 1 -}}
+{{- with .Get "last_row_class" -}}
+  {{- $inner = replaceRE "(?s)^(.*)<tr>" (printf "%s<tr class=\"%s\">" "$1" .) $inner -}}
+{{- end -}}
+<div class="tablewrap">{{ $inner | safeHTML }}</div>

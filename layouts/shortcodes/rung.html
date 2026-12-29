@@ -1,0 +1,27 @@
+{{- $id := .Get "id" -}}
+{{- $sec := dict -}}
+{{- range .Page.Params.sections -}}
+  {{- if eq .id $id -}}{{- $sec = . -}}{{- end -}}
+{{- end -}}
+<section class="rung" id="{{ $sec.id }}">
+  <div class="rung-head">
+    <div class="rung-index">
+      <span class="num">{{ $sec.num }}</span>
+      <div class="meter" role="img" aria-label="{{ $sec.meter_label }}">
+        {{- $m := int $sec.meter -}}
+        {{- range $i := (seq 4) -}}<i{{ if le $i $m }} class="on"{{ end }}></i>{{- end -}}
+      </div>
+      <span class="meter-label">{{ $sec.meter_label }}</span>
+    </div>
+    <div>
+      <h2>{{ partial "inline-md.html" $sec.heading }}</h2>
+      <p class="thesis">{{ partial "inline-md.html" $sec.thesis }}</p>
+      {{- with $sec.chips -}}
+      <div class="chips">
+        {{- range . }}<span class="chip kind-{{ .kind }}"><b>{{ .label }}</b> {{ partial "inline-md.html" .text }}</span>{{ end -}}
+      </div>
+      {{- end -}}
+    </div>
+  </div>
+  <div class="rung-body">{{ .Inner | safeHTML }}</div>
+</section>

@@ -1,0 +1,12 @@
+{{- $inner := printf "%s" .Inner -}}
+{{- $inner = replace $inner "⟦dim⟧" "<span class=\"c-dim\">" -}}
+{{- $inner = replace $inner "⟦warn⟧" "<span class=\"c-warn\">" -}}
+{{- $inner = replace $inner "⟦block⟧" "<span class=\"c-block\">" -}}
+{{- $inner = replace $inner "⟦pass⟧" "<span class=\"c-pass\">" -}}
+{{- $inner = replace $inner "⟦/dim⟧" "</span>" -}}
+{{- $inner = replace $inner "⟦/warn⟧" "</span>" -}}
+{{- $inner = replace $inner "⟦/block⟧" "</span>" -}}
+{{- $inner = replace $inner "⟦/pass⟧" "</span>" -}}
+<figure class="code">
+  <figcaption>{{ with .Get "caption" }}<span>{{ partial "inline-md.html" . }}</span>{{ end }}{{ with .Get "tagtext" }}<span class="tag {{ $.Get "tag" }}">{{ . }}</span>{{ end }}</figcaption>
+{{ $inner | safeHTML }}</figure>
