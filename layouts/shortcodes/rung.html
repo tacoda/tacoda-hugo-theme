@@ -7,7 +7,7 @@
   <div class="rung-head">
     <div class="rung-index">
       <span class="num">{{ $sec.num }}</span>
-      <div class="meter" role="img" aria-label="{{ $sec.meter_label }}">
+      <div class="meter" role="img" aria-label="{{ $sec.aria_label | default $sec.meter_label }}">
         {{- $m := int $sec.meter -}}
         {{- range $i := (seq 4) -}}<i{{ if le $i $m }} class="on"{{ end }}></i>{{- end -}}
       </div>
