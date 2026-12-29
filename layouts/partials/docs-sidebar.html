@@ -1,0 +1,19 @@
+<button class="menu-toggle" type="button" aria-label="Toggle navigation">☰ Menu</button>
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <div class="brand-row"><h1>{{ site.Title }}</h1></div>
+    {{ with site.Params.tagline }}<p>{{ . }}</p>{{ end }}
+  </div>
+  <nav>
+    <div class="nav-group">
+      <span class="nav-label">Documentation</span>
+      {{ range (where site.RegularPages "Section" "docs").ByWeight }}
+        <a class="nav-link{{ if eq .Permalink $.Permalink }} active{{ end }}" href="{{ .RelPermalink }}">{{ .Title }}</a>
+      {{ end }}
+    </div>
+  </nav>
+  <div class="sidebar-foot">
+    {{ with site.Params.home }}<a href="{{ . }}">Home ↗</a>{{ end }}
+    {{ with site.Params.repo }}<a href="{{ . }}" rel="noopener" target="_blank">GitHub ↗</a>{{ end }}
+  </div>
+</aside>

@@ -50,3 +50,17 @@ styles:
 ## License
 
 MIT
+
+## Markdown docs
+
+Pages in the `docs` section (`content/docs/**/*.md`) use the PLEXUS docs
+layout automatically and default to `plexus/guide.css` + `plexus/markdown.css`:
+
+- `layouts/docs/single.html` — sidebar nav + `.prose` Markdown body
+- `layouts/docs/list.html` — docs index
+- `layouts/partials/docs-sidebar.html` — sidebar built from pages in the `docs` section
+- shortcode `{{</* callout */>}}...{{</* /callout */>}}`
+- `archetypes/docs.md`
+
+New project documentation should be Markdown under `docs/` (mounted or copied
+to the Hugo content dir), not raw HTML.

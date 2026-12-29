@@ -1,0 +1,22 @@
+{{ define "main" }}
+<div class="app">
+{{ partial "docs-sidebar.html" . }}
+<main class="content">
+  <article class="prose">
+    {{ .Content }}
+  </article>
+</main>
+</div>
+<script>
+(function(){
+  var t = document.querySelector('.menu-toggle');
+  var s = document.getElementById('sidebar');
+  if (!t || !s) return;
+  t.addEventListener('click', function(){ s.classList.toggle('open'); });
+  document.addEventListener('click', function(e){
+    if (!s.classList.contains('open')) return;
+    if (!s.contains(e.target) && !t.contains(e.target)) s.classList.remove('open');
+  });
+})();
+</script>
+{{ end }}

@@ -48,7 +48,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 {{- end }}
-{{- range .Params.styles }}
+{{- $styles := .Params.styles }}
+{{- if and (not $styles) (eq .Section "docs") }}
+  {{- $styles = slice "plexus/guide.css" "plexus/markdown.css" }}
+{{- end }}
+{{- range $styles }}
 {{ $res := resources.Get (printf "css/%s" .) }}
 <link rel="stylesheet" href="{{ $res.RelPermalink }}">
 {{- end }}

@@ -1,0 +1,24 @@
+{{ define "main" }}
+<div class="app">
+{{ partial "docs-sidebar.html" . }}
+<main class="content">
+  <article class="prose">
+    <h1>{{ .Title }}</h1>
+    {{ .Content }}
+    <ul>
+      {{ range .Pages.ByWeight }}
+        <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+      {{ end }}
+    </ul>
+  </article>
+</main>
+</div>
+<script>
+(function(){
+  var t = document.querySelector('.menu-toggle');
+  var s = document.getElementById('sidebar');
+  if (!t || !s) return;
+  t.addEventListener('click', function(){ s.classList.toggle('open'); });
+})();
+</script>
+{{ end }}
